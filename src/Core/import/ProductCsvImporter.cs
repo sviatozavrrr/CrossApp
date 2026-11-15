@@ -43,10 +43,14 @@ public static class ProductCsvImporter
         
         return parts switch
         {
-            { Length: < 5 } => new ParseFailed($"очікую 5 колонок, отримав {parts.Length}"),
-            [_, "", _, _, _] or [_, _, "", _, _] => new ParseFailed("SKU або назва порожні"),
-            [_, _, _, _, var qty] when !int.TryParse(qty, out int q) || q < 0 => new ParseFailed($"кількість '{qty}' не є невід'ємним числом"),
+            { Length: < 5 } => new ParseFailed($"очікую 5 колонок, отримав {parts.Length}"), // Патерн властивостей та реляційний патерн
+
+            [_, "", _, _, _] or [_, _, "", _, _] => new ParseFailed("SKU або назва порожні"), // Патерни списків, константні патерни та логічний or
+
+            [_, _, _, _, var qty] when !int.TryParse(qty, out int q) || q < 0 => new ParseFailed($"кількість '{qty}' не є невід'ємним числом"), //умова when
+
             [var id, var sku, var name, var unit, var qty] => new ParseOk(new ProductDto(id, sku, name, unit, int.Parse(qty))),
+            
             _ => new ParseFailed($"занадто багато колонок: {parts.Length}")
         };
     }
