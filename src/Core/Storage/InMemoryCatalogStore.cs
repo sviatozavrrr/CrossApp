@@ -13,7 +13,7 @@ public sealed class InMemoryCatalogStore : ICatalogStore
             product => product.Id, StringComparer.OrdinalIgnoreCase);
     }
 
-    public IReadOnlyList<Product> List() => _items.Values.ToList().AsReadOnly();
+    public IReadOnlyList<Product> List() => _items.Values.ToList().AsReadOnly(); // повертає список продуктів у вигляді IReadOnlyList
 
     public Product? GetById(string id) => _items.GetValueOrDefault(id);
 

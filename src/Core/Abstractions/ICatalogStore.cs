@@ -2,7 +2,7 @@ using Core.Domain;
 
 namespace Core.Abstractions;
 
-public interface ICatalogStore
+public interface ICatalogStore // інтерфейс для роботи з каталогом продуктів
 {
     IReadOnlyList<Product> List();
     Product? GetById(string id);

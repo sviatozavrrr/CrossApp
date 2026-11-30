@@ -7,8 +7,8 @@ namespace Core.Storage;
 
 public sealed class FileCatalogStore(string path) : ICatalogStore
 {
-    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
-    private readonly Dictionary<string, Product> _cache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true }; // перетворення об'єктів у формат JSON і навпаки
+    private readonly Dictionary<string, Product> _cache = new(StringComparer.OrdinalIgnoreCase); // кеш продуктів
     private readonly string _path = Path.GetFullPath(path);
     private bool _loaded;
 
@@ -20,7 +20,7 @@ public sealed class FileCatalogStore(string path) : ICatalogStore
         {
             var dtos = JsonSerializer.Deserialize<List<ProductDto>>(
                 File.ReadAllText(_path), Options) ?? [];
-            foreach (var dto in dtos)
+            foreach (var dto in dtos) // перетворення DTO у доменні об'єкти
             {
                 var product = Product.FromDto(dto);
                 if (!_cache.TryAdd(product.Id, product))
