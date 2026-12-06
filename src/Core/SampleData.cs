@@ -23,8 +23,8 @@ public static class SampleData
         yield return Product.Create("P-015", "SKU-015", "Сітка фасадна", "рул", 45);
         yield return Product.Create("P-016", "SKU-016", "Кабель ВВГ", "м", 650);
         yield return Product.Create("P-017", "SKU-017", "Розетка подвійна", "шт", 120);
-        yield return Product.Create("P-018", "SKU-018", "Вимикач", "шт", 90);
-        yield return Product.Create("P-019", "SKU-019", "Труба ПВХ", "м", 210);
-        yield return Product.Create("P-020", "SKU-020", "Кріплення", "уп", 160);
+        yield return Product.Create("P-018", "SKU-018", "Вимикач", "шт", 7);
+        yield return Product.Create("P-019", "SKU-019", "Труба ПВХ", "м", 4);
+        yield return Product.Create("P-020", "SKU-020", "Кріплення", "уп", 2);
     }
 }
