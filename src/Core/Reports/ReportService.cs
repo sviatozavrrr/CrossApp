@@ -5,8 +5,8 @@ namespace Core.Reports;
 public static class ReportService
 {
     // 1. Товари з малим залишком
-    public static IReadOnlyList<StockLine> LowStock(
-        IEnumerable<Product> source,
+    public static IReadOnlyList<StockLine> LowStock( 
+        IEnumerable<Product> source, // інтерфейс, який дозволяє послідовно перебирати елементи колекції.
         int threshold) =>
         source
             .Where(p => p.Quantity < threshold)
@@ -29,7 +29,7 @@ public static class ReportService
             .ToList();
 
     // 3. Групування за одиницею вимірювання
-    public static IReadOnlyList<GroupSummary> ByUnit(
+    public static IReadOnlyList<GroupSummary> ByUnit( 
         IEnumerable<Product> source) =>
         source
             .GroupBy(p => p.Unit,
@@ -44,8 +44,8 @@ public static class ReportService
 
     // 4. Загальні статистичні показники
     public static (
-        int Items,
-        int Total,
+        int Items, // кількість товарів
+        int Total, // сума залишків
         double Average,
         int Max) Totals(
             IEnumerable<Product> source)
@@ -72,7 +72,7 @@ public static class ReportService
         int AfterClear) DeferredDemo(
             IEnumerable<Product> items)
     {
-        var source = items.ToList();
+        var source = items.ToList(); // окремий список
 
         // Побудова запиту без його виконання
         var query = source.Where(p => p.Quantity < 10);

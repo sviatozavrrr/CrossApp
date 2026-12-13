@@ -54,7 +54,7 @@ public sealed class FileCatalogStore(string path) : ICatalogStore
         ArgumentNullException.ThrowIfNull(item);
         EnsureLoaded();
         if (!_cache.TryAdd(item.Id, item))
-            throw new InvalidOperationException($"Запис з id={item.Id} уже існує.");
+            throw new DomainException($"Запис з id={item.Id} уже існує.");
         Flush();
     }
 
@@ -63,7 +63,7 @@ public sealed class FileCatalogStore(string path) : ICatalogStore
         ArgumentNullException.ThrowIfNull(item);
         EnsureLoaded();
         if (!_cache.ContainsKey(item.Id))
-            throw new InvalidOperationException($"Немає запису з id={item.Id}.");
+            throw new DomainException($"Немає запису з id={item.Id}.");
         _cache[item.Id] = item;
         Flush();
     }

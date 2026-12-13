@@ -55,7 +55,7 @@ public sealed class CatalogService(ICatalogStore store) // передача се
     public void Receive(string id, int quantity)
     {
         var product = _store.GetById(id)
-            ?? throw new InvalidOperationException(
+            ?? throw new DomainException(
                 $"Немає запису з id={id}.");
 
         product.RegisterArrival(quantity);
@@ -68,7 +68,7 @@ public sealed class CatalogService(ICatalogStore store) // передача се
     public void Issue(string id, int quantity)
     {
         var product = _store.GetById(id)
-            ?? throw new InvalidOperationException(
+            ?? throw new DomainException(
                 $"Немає запису з id={id}.");
 
         product.Issue(quantity);
@@ -113,4 +113,38 @@ public sealed class CatalogService(ICatalogStore store) // передача се
             .Where(predicate)
             .ToList();
     }
+
+    public async Task<int> ImportAsync(
+        ICatalogImporter importer,
+        string path,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(importer);
+
+        ct.ThrowIfCancellationRequested();
+
+        var items = await importer.LoadAsync(path, ct);
+
+        int added = 0;
+
+        foreach (var item in items)
+        {
+            ct.ThrowIfCancellationRequested();
+
+            if (_store.GetById(item.Id) is not null)
+                continue;
+
+            _store.Add(item);
+
+            OnChanged(
+                item,
+                CatalogChangeKind.Added,
+                item.Quantity);
+
+            added++;
+        }
+
+        return added;
+    }
+
 }

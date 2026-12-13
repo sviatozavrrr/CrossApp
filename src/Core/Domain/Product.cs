@@ -47,12 +47,16 @@ public sealed class Product
 
     public void Issue(int amount)
     {
-        if (amount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(amount), amount,
-                "Кількість видачі має бути більшою за нуль");
-        if (amount > _quantity)
-            throw new InvalidOperationException($"Не можна видати {amount}: залишок {Sku} = {_quantity}");
-        _quantity -= amount;
+    if (amount <= 0)
+        throw new ArgumentOutOfRangeException(
+            nameof(amount), amount,
+            "Кількість видачі має бути більшою за нуль");
+
+    if (amount > _quantity)
+        throw new DomainException(
+            $"Не можна видати {amount}: залишок {Sku} = {_quantity}");
+
+    _quantity -= amount;
     }
 
     public ProductDto ToDto() => new(Id, Sku, Name, Unit, Quantity);

@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "IMP-001",
+    "Sku": "SKU-201",
+    "Name": "Кабель HDMI",
+    "Unit": "шт",
+    "Quantity": 40
+  },
+  {
+    "Id": "IMP-002",
+    "Sku": "SKU-202",
+    "Name": "Кабель UTP Cat6",
+    "Unit": "м",
+    "Quantity": 150
+  },
+  {
+    "Id": "IMP-003",
+    "Sku": "SKU-203",
+    "Name": "Цемент М500",
+    "Unit": "кг",
+    "Quantity": 250
+  },
+  {
+    "Id": "IMP-004",
+    "Sku": "SKU-204",
+    "Name": "Розетка",
+    "Unit": "шт",
+    "Quantity": 5
+  },
+  {
+    "Id": "IMP-005",
+    "Sku": "SKU-205",
+    "Name": "Автоматичний вимикач",
+    "Unit": "шт",
+    "Quantity": 12
+  }
+]
