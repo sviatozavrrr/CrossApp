@@ -16,6 +16,6 @@ internal static class TestData
             "3", "SKU-SMALL", "Розетка", "шт", 5),
 
         Product.Create(
-            "4", "SKU-LOW", "Гвинт", "шт", 3)
+            "4", "SKU-LOW", "Гвинт", "шт", -5)
     ];
 }

@@ -7,7 +7,7 @@ namespace Core.Tests;
 public class ImportTests
 {
     [Fact]
-    public async Task ImportAsync_WhenAlreadyCancelled_Throws()
+    public async Task ImportAsync_WhenAlreadyCancelled_Throws() // тест перевіряє, що при спробі імпорту каталогу з вже скасованим токеном, виникає виняток OperationCanceledException і стан каталогу залишається незмінним
     {
         using var cts = new CancellationTokenSource();
 
@@ -26,7 +26,7 @@ public class ImportTests
     }
 
     [Fact]
-    public async Task LoadAsync_InvalidProduct_ThrowsDomainException()
+    public async Task LoadAsync_InvalidProduct_ThrowsDomainException() // тест перевіряє, що при спробі завантажити каталог з JSON-файлу, який містить товар з від'ємною кількістю, виникає виняток DomainException і стан каталогу залишається незмінним
     {
         string path = Path.GetTempFileName();
 

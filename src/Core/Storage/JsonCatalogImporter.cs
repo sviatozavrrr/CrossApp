@@ -5,7 +5,7 @@ using Core.Dto;
 
 namespace Core.Storage;
 
-public sealed class JsonCatalogImporter : ICatalogImporter
+public sealed class JsonCatalogImporter : ICatalogImporter // реалізація інтерфейсу ICatalogImporter для імпорту товарів з JSON-файлу
 {
     public async Task<IReadOnlyList<Product>> LoadAsync(
         string path,

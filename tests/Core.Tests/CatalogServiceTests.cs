@@ -9,7 +9,7 @@ namespace Core.Tests;
 public class CatalogServiceTests
 {
     [Fact]
-    public void Receive_WithNegativeQuantity_Throws_AndKeepsState()
+    public void Receive_WithNegativeQuantity_Throws_AndKeepsState() // тест перевіряє, що при спробі отримати товар з від'ємною кількістю, виникає виняток і стан каталогу залишається незмінним
     {
         var store = new InMemoryCatalogStore();
         var service = new CatalogService(store);
@@ -25,7 +25,7 @@ public class CatalogServiceTests
     }
 
     [Fact]
-    public void Add_RaisesChangedExactlyOnce()
+    public void Add_RaisesChangedExactlyOnce() // тест перевіряє, що подія зміни каталогу викликається лише один раз при додаванні нового товару
     {
         var service = new CatalogService(
             new InMemoryCatalogStore());
@@ -45,7 +45,7 @@ public class CatalogServiceTests
     }
 
     [Fact]
-    public void Issue_AboveStock_ThrowsDomainException()
+    public void Issue_AboveStock_ThrowsDomainException() // тест перевіряє, що при спробі видати товар у кількості, що перевищує наявний залишок, виникає виняток DomainException і стан каталогу залишається незмінним
     {
         var product = Product.Create(
             "P-1", "SKU-1", "Кабель", "м", 10);
@@ -57,7 +57,7 @@ public class CatalogServiceTests
     }
 
     [Fact]
-    public void FailedOperation_DoesNotRaiseEvent()
+    public void FailedOperation_DoesNotRaiseEvent() // тест перевіряє, що при невдалій операції подія не викликається
     {
         var service = new CatalogService(
             new InMemoryCatalogStore());
